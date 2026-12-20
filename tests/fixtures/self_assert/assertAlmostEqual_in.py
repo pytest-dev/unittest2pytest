@@ -26,6 +26,14 @@ class TestAlmostAssertEqual(TestCase):
         self.assertAlmostEqual(100, klm, msg=error_message, places=1)
 
 
+    def test_delta_boundary(self):
+        self.assertAlmostEqual(3, 4, delta=1)
+        self.assertAlmostEqual(5, 5, delta=0)
+        self.assertAlmostEqual(actual, interval/2 - 1, delta=1)
+
+    def test_low_precedence(self):
+        self.assertAlmostEqual(value & mask, expected << shift)
+
     def test_delta_kw(self):
         self.assertAlmostEqual(klm, 100.01, delta=1)
 
