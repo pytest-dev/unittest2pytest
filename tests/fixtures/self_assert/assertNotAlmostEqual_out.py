@@ -8,7 +8,7 @@ class TestAssertNotAlmostEqual(TestCase):
         assert round(abs(123-(True if You else False)), 7) != 0
 
     def test_simple_msg(self):
-        assert round(abs(klm-50+x), 7) != 0, "This is wrong!"
+        assert round(abs(klm-(50+x)), 7) != 0, "This is wrong!"
 
     def test_places(self):
         assert round(abs(100-klm), 1) != 0
@@ -27,7 +27,7 @@ class TestAssertNotAlmostEqual(TestCase):
 
 
     def test_delta_kw(self):
-        assert abs(klm-50+x) > 1
+        assert abs(klm-(50+x)) > 1
 
     def test_delta_kw_msg(self):
         assert abs(100-klm) > 1, "This is wrong!"

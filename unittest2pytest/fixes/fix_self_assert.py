@@ -130,6 +130,13 @@ def SequenceEqual(left, right, kws):
 def AlmostOp(places_op, delta_op, first, second, kws):
     first.prefix = ""
     second.prefix = ""
+    # Shifts and bitwise operations bind less tightly than subtraction.
+    # On the right, even a sum or difference needs grouping: a-(b+c).
+    lower = (syms.shift_expr, syms.and_expr, syms.xor_expr, syms.expr)
+    if first.type in lower:
+        first = parenthesize(first)
+    if second.type in lower or second.type == syms.arith_expr:
+        second = parenthesize(second)
     first = parenthesize_expression(first)
     second = parenthesize_expression(second)
     abs_op = Call(Name("abs"), [Node(syms.factor, [first, Name("-"), second])])
@@ -293,7 +300,7 @@ _method_map = {
     "assertSequenceEqual": SequenceEqual,
     "assertDictContainsSubset": partial(DualOp, "{**\2, **\1} == \2"),
     "assertItemsEqual": partial(DualOp, "sorted(\1) == sorted(\2)"),
-    "assertAlmostEqual": partial(AlmostOp, "==", "<"),
+    "assertAlmostEqual": partial(AlmostOp, "==", "<="),
     "assertNotAlmostEqual": partial(AlmostOp, "!=", ">"),
     "assertRaises": partial(RaisesOp, "pytest.raises"),
     "assertWarns": partial(RaisesOp, "pytest.warns"),  # new Py 3.2
